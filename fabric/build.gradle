@@ -1,0 +1,17 @@
+plugins { id "fabric-loom" version "1.7.4" }
+
+version = "1.0-fabric-${mc}"
+base { archivesName = "colossal" }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings "net.fabricmc:yarn:${yarn}:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.16.10"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${api}"
+    include "net.fabricmc.fabric-api:fabric-api:${api}"   // tek jar yeterli olsun
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = Integer.parseInt(project.property("java"))
+    options.encoding = "UTF-8"
+}

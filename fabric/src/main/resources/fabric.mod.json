@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "colossal",
+  "version": "1.0",
+  "name": "Colossal Launcher",
+  "description": "Sag Shift ile acilan Colossal Launcher menusu",
+  "environment": "client",
+  "entrypoints": { "client": ["com.colossal.ColossalMod"] },
+  "mixins": ["colossal.mixins.json"],
+  "depends": { "fabricloader": ">=0.15.0" }
+}
