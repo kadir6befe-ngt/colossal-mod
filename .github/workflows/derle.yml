@@ -36,3 +36,31 @@ jobs:
           name: colossal-forge-1.12.2
           path: forge-1.12.2/build/libs/*.jar
           if-no-files-found: error
+  yayinla:
+    needs: [fabric, forge-1-12-2]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: gelen }
+      - name: Jar dosyalarını kontrol et ve yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir cikti
+          for mc in 1.20.1 1.20.4 1.21.1; do
+            j="gelen/colossal-fabric-$mc/colossal-1.0-fabric-$mc.jar"
+            for f in fabric.mod.json colossal.mixins.json com/colossal/ColossalMod.class META-INF/jars/; do
+              unzip -l "$j" | grep -q "$f" || { echo "$j eksik: $f"; exit 1; }
+            done
+            cp "$j" "cikti/colossal-fabric-$mc.jar"
+          done
+          j="gelen/colossal-forge-1.12.2/colossal-1.0-forge-1.12.2.jar"
+          for f in mcmod.info com/colossal/ColossalMod.class; do
+            unzip -l "$j" | grep -q "$f" || { echo "$j eksik: $f"; exit 1; }
+          done
+          cp "$j" cikti/colossal-forge-1.12.2.jar
+          gh release view mods -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create mods -R "$GITHUB_REPOSITORY" --title "Colossal modları" --notes "Sağ Shift menüsü. Launcher bunları kendisi indirir."
+          gh release upload mods cikti/*.jar -R "$GITHUB_REPOSITORY" --clobber
