@@ -18,8 +18,8 @@ public class ColossalMod implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         Settings.load();
-        menuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("Colossal menü", InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT, "Colossal Launcher"));
+        menuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("LG menü", InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT, "LG Launcher"));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (menuKey.wasPressed()) {
                 if (client.currentScreen == null) {

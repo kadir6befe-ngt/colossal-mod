@@ -16,7 +16,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.InputEvent;
 import org.lwjgl.input.Keyboard;
 
-@Mod(modid = "colossal", name = "Colossal Launcher", version = "1.0", clientSideOnly = true,
+@Mod(modid = "colossal", name = "LG Launcher", version = "1.0", clientSideOnly = true,
         acceptableRemoteVersions = "*")
 public class ColossalMod {
     static KeyBinding menuKey;
@@ -34,7 +34,7 @@ public class ColossalMod {
         handX = (float) config.get("general", "handX", 0.0).getDouble();
         handY = (float) config.get("general", "handY", 0.0).getDouble();
         handZ = (float) config.get("general", "handZ", 0.0).getDouble();
-        menuKey = new KeyBinding("Colossal menü", Keyboard.KEY_RSHIFT, "Colossal Launcher");
+        menuKey = new KeyBinding("LG menü", Keyboard.KEY_RSHIFT, "LG Launcher");
         ClientRegistry.registerKeyBinding(menuKey);
         MinecraftForge.EVENT_BUS.register(this);
     }

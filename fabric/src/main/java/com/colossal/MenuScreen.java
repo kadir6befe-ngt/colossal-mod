@@ -8,7 +8,7 @@ public class MenuScreen extends Screen {
     private static final int W = 240, H = 204, ROW = 24;
 
     public MenuScreen() {
-        super(Text.literal("Colossal Launcher"));
+        super(Text.literal("LG Launcher"));
     }
 
     private int left() {
@@ -45,7 +45,7 @@ public class MenuScreen extends Screen {
         context.fill(0, 0, width, height, 0x80000000);
         context.fill(x, y, x + W, y + H, 0xF008080A);
         context.fill(x, y, x + W, y + 2, 0xFFFFB627);
-        context.drawCenteredTextWithShadow(textRenderer, "★ COLOSSAL LAUNCHER ★", width / 2, y + 12, 0xFFFFB627);
+        context.drawCenteredTextWithShadow(textRenderer, "★ LG LAUNCHER ★", width / 2, y + 12, 0xFFFFB627);
         String[] labels = labels();
         for (int i = 0; i < labels.length; i++) {
             int ry = y + 30 + i * ROW;

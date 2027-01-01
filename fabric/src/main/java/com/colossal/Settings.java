@@ -40,7 +40,7 @@ public final class Settings {
         p.setProperty("handY", String.valueOf(handY));
         p.setProperty("handZ", String.valueOf(handZ));
         try (OutputStream out = Files.newOutputStream(file())) {
-            p.store(out, "Colossal Launcher");
+            p.store(out, "LG Launcher");
         } catch (Exception ignored) {
             // kaydedilemezse oyun devam etsin
         }
