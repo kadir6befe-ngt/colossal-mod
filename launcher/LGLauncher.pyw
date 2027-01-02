@@ -38,7 +38,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, colorchooser
 
 APP_NAME = "LG Launcher"
-APP_VERSION = "6.2"
+APP_VERSION = "6.3"
 # Güncelleme bilgisi: {"version": "4.2", "url": "https://..."} döndüren bir internet adresi. Boşsa kontrol edilmez.
 UPDATE_URL = "https://raw.githubusercontent.com/kadir6befe-ngt/colossal-mod/main/surum.json"
 # Oyun içi menü modu (Sağ Shift): sürüm -> gereken yükleyici
@@ -4474,8 +4474,6 @@ class App(tk.Tk):
             cv.pack(fill="x")
             for x in range(0, 116, 3):
                 cv.create_rectangle(x, 0, x + 3, 58, fill=_mix(acc, bg, 0.08 + 0.92 * x / 116), outline="")
-            cv.create_oval(10, 38, 22, 50, fill=acc, outline="")
-            cv.create_oval(26, 38, 38, 50, fill=acc_dk, outline="")
             lb = L(inner, name, 9, True, bg=bg, fg="#f2f2f2")
             lb.pack(anchor="w", padx=8, pady=(3, 7))
             for w in (f, inner, cv, lb):
